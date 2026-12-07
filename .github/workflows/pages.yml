@@ -29,7 +29,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: documentation/rrelayer/package-lock.json
 
@@ -42,7 +42,7 @@ jobs:
         run: npm run build
 
       - name: Disable Jekyll
-        run: touch documentation/rrelayer/docs/dist/.nojekyll
+        run: touch documentation/rrelayer/dist/public/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -50,7 +50,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: documentation/rrelayer/docs/dist
+          path: documentation/rrelayer/dist/public
 
   deploy:
     name: Deploy documentation

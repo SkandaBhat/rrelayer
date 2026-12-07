@@ -1,3 +1,7 @@
+---
+description: "Create a TypeScript client with basic auth or an API key."
+---
+
 # Create Client And Authentication
 
 rrelayer has two ways to create clients based on the authentication direction, which is basic auth and API keys;
@@ -34,7 +38,7 @@ export const relayer = await client.getRelayerClient(
 
 ## API Key Auth
 
-Using API keys that have restricted permissions to only use the relayer - docs [here](config/networks/api-keys)
+Using API keys that have restricted permissions to only use the relayer - docs [here](/config/networks/api-keys)
 
 ```ts
 import { createRelayerClient, TransactionSpeed } from 'rrelayer';
