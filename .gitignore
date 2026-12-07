@@ -41,4 +41,6 @@ crates/e2e-tests/__TEST_RESULTS__
 crates/e2e-tests/rrelayer.yaml
 *.key
 documentation/rrelayer/docs/dist/**
+documentation/rrelayer/dist/**
+documentation/rrelayer/.vocs/**
 documentation/rrelayer/vocs.config.tsx.time*

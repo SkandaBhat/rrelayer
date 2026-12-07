@@ -1,28 +1,77 @@
-import { defineConfig } from 'vocs';
+import { defineConfig } from 'vocs/config';
 
 export default defineConfig({
   title: '🦀 rrelayer 🦀',
-  search: {},
-  head: (
-    <>
-      <meta property="og:type" content="website" />
-      <meta
-        property="og:title"
-        content="rrelayer · A lighting-fast multi chain indexing solution written in Rust"
-      />
-      <meta property="og:image" content="https://rrelayer.xyz/favicon.png" />
-      <meta property="og:url" content="https://rrelayer.xyz" />
-      <meta
-        property="og:description"
-        content="A lighting-fast multi chain indexing solution written in Rust"
-      />
-    </>
-  ),
-
-  iconUrl: '/favicon.png',
-  ogImageUrl: '/favicon.png',
   description:
     'rrelayer is a lighting-fast multi chain indexing solution written in Rust',
+  baseUrl: 'https://rrelayer.xyz',
+  iconUrl: '/favicon.png',
+  ogImageUrl: '/favicon.png',
+  renderStrategy: 'full-static',
+  srcDir: 'docs',
+  search: {},
+  markdown: {
+    output: {
+      components: [
+        {
+          module: 'vocs',
+          export: 'HomePage.Root',
+          render: (_props, element) => element.renderChildren(),
+        },
+        {
+          module: 'vocs',
+          export: 'HomePage.Logo',
+          render: () => ({
+            type: 'heading',
+            depth: 1,
+            children: [{ type: 'text', value: 'rrelayer' }],
+          }),
+        },
+        {
+          module: 'vocs',
+          export: 'HomePage.Tagline',
+          render: (_props, element) => element.renderChildren(),
+        },
+        {
+          module: 'vocs',
+          export: 'HomePage.Description',
+          render: (_props, element) => element.renderChildren(),
+        },
+        {
+          module: 'vocs',
+          export: 'HomePage.Buttons',
+          render: (_props, element) => element.renderChildren(),
+        },
+        {
+          module: 'vocs',
+          export: 'HomePage.Button',
+          render: (props, element) => {
+            const link = {
+              type: 'link' as const,
+              url: typeof props.href === 'string' ? props.href : '',
+              children: [
+                { type: 'text' as const, value: element.children().trim() },
+              ],
+            };
+            return element.inline
+              ? link
+              : { type: 'paragraph' as const, children: [link] };
+          },
+        },
+      ],
+    },
+  },
+  head: {
+    meta: {
+      ogType: 'website',
+      ogTitle:
+        'rrelayer · A lighting-fast multi chain indexing solution written in Rust',
+      ogImage: 'https://rrelayer.xyz/favicon.png',
+      ogUrl: 'https://rrelayer.xyz',
+      ogDescription:
+        'A lighting-fast multi chain indexing solution written in Rust',
+    },
+  },
 
   topNav: [
     { text: 'Docs', link: '/getting-started/installation', match: '/docs' },
@@ -798,13 +847,13 @@ export default defineConfig({
       items: [
         {
           text: 'Triggers - Send transactions based on events emitted',
-          link: '',
+          disabled: true,
         },
         {
           text: 'Cron - Send transactions every n number of hours/days/weeks',
-          link: '',
+          disabled: true,
         },
-        { text: 'Safe multisig support', link: '' },
+        { text: 'Safe multisig support', disabled: true },
       ],
     },
     { text: 'Changelog', link: '/changelog' },

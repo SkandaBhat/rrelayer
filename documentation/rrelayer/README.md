@@ -17,8 +17,8 @@ npm run dev
 ## Deployment
 
 The documentation deploys to GitHub Pages from `.github/workflows/pages.yml`.
-The workflow builds the Vocs site with Node.js 20 and publishes
-`documentation/rrelayer/docs/dist`.
+The workflow builds the Vocs site with Node.js 22 and publishes
+`documentation/rrelayer/dist/public`.
 
 ### GitHub Pages setup
 
@@ -55,7 +55,7 @@ www  CNAME  joshstevens19.github.io
 ```
 
 If this repository should serve `rindexer.xyz` instead, change
-`documentation/rrelayer/docs/public/CNAME` and the GitHub Pages custom domain to
+`documentation/rrelayer/public/CNAME` and the GitHub Pages custom domain to
 `rindexer.xyz`, then use the same DNS records with `rindexer.xyz` as the zone.
 
 After DNS is live and GitHub Pages serves the custom domain, remove the Vercel
